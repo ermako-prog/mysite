@@ -1,0 +1,394 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EaseUS Partition Master</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+            min-height: 100vh;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .dropdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            position: relative;
+            z-index: 100;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .dropdown {
+            position: relative;
+            flex: 1;
+            max-width: 300px;
+            min-width: 200px;
+        }
+        .custom-button {
+            background: #4a2a7a;
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+            border-radius: 12px 12px 0 0;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+            .custom-button:hover {
+                background: #6e48aa;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            }
+        .dropdown-btn {
+            background: #4a2a7a;
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+            border-radius: 12px 12px 0 0;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+            .dropdown-btn:hover {
+                background: #6e48aa;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            width: 100%;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dropdown-content a {
+            color: #555;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+            .dropdown-content a:last-child {
+                border-bottom: none;
+            }
+
+            .dropdown-content a:hover {
+                background: linear-gradient(90deg, rgba(110, 72, 170, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
+                color: #4a2a7a;
+                padding-left: 25px;
+            }
+
+        .main-content {
+            padding: 30px 40px;
+            max-width: 1200px;
+            text-align: center;
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-start; /* �����: ��������� ������� ����� */
+            align-items: flex-start;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #4a2a7a;
+            position: relative;
+        }
+
+            h1::after {
+                content: "";
+                position: absolute;
+                bottom: -8px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 80px;
+                height: 4px;
+                background: linear-gradient(90deg, #6e48aa, #9d50bb);
+                border-radius: 2px;
+            }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+
+        .disk-info {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin-left: -500px; /* �������� ����� */
+            max-width: 800px;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .hddr {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin-left: 500px; /* �������� ����� */
+            max-width: 800px;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .easeus {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin-left: -500px; /* �������� ����� */
+            max-width: 800px;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+
+
+
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f2fb;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4b0082;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .link-button {
+            background: linear-gradient(135deg, #4e2a84, #603b9b);
+            color: white;
+            text-decoration: none;
+            padding: 18px 24px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 16px 16px 4px 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+            .link-button:hover {
+                background: linear-gradient(135deg, #5a3392, #7049ae);
+                transform: scale(1.03);
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+            }
+    </style>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        img {
+            display: block;
+            margin: 20px auto;
+            width: 500px;
+            height: auto;
+            border: 4px solid #4B0082; /* тёмно-фиолетовый */
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+    </style>
+
+
+
+
+</head>
+<body>
+    <div class="dropdown-container">
+        <div class="dropdown">
+            <button class="custom-button" onclick="location.href='Index.html'">Главное меню</button>
+        </div>
+        <div class="dropdown">
+            <button class="dropdown-btn">Утилиты жестких дисков</button>
+            <div class="dropdown-content">
+                <a href="crystaldiskinfo.html">CrystalDiskInfo</a>
+                <a href="hddregenerator.html">HDD Regenerator</a>
+                <a href="easeus.html">EaseUS Partition Master</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropdown-btn">Сетевые экраны</button>
+            <div class="dropdown-content">
+                <a href="comodo.html">Comodo Firewall</a>
+                <a href="malwarebytes.html">Malwarebytes</a>
+                <a href="spybot.html">Spybot – Search & Destroy</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropdown-btn">Дополнительно</button>
+            <div class="dropdown-content">
+                <a href="Pres.html">Презентация</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
+
+
+<div class="easeus-info" style="font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; background-color: #f9f9ff; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); color: #333;">
+
+    <section>
+        <h2>EaseUS Partition Master</h2>
+        <p>
+            <strong>EaseUS Partition Master</strong> — это мощное и удобное программное обеспечение для управления разделами жесткого диска на компьютерах с Windows. Оно позволяет создавать, изменять размер, объединять, разделять и форматировать разделы без потери данных. Программа также поддерживает миграцию ОС на SSD/HDD, клонирование дисков и восстановление удаленных или потерянных разделов.
+        </p>
+        <p>
+            EaseUS Partition Master подходит как для домашних пользователей, так и для профессионалов. Имеется как бесплатная версия с базовыми функциями, так и платные редакции с расширенными возможностями.
+        </p>
+        <ul>
+            <li>Поддержка всех версий Windows (включая Windows 11)</li>
+            <li>Безопасное перераспределение пространства между разделами</li>
+            <li>Клонирование HDD на SSD для ускорения системы</li>
+            <li>Простой и интуитивно понятный интерфейс</li>
+        </ul>
+        <p>
+            Официальный сайт: <a href="https://www.easeus.com/partition-manager/" target="_blank">easeus.com</a>
+        </p>
+    </section>
+
+
+    <body>
+
+        <h2 style="color: #4a2a7a; margin-bottom: 20px;">EaseUS Partition Master — управление разделами диска</h2>
+
+        <p><strong>EaseUS Partition Master</strong> — мощная и удобная утилита для создания, изменения и управления разделами жёсткого диска. Подходит для новичков и профессионалов.</p>
+
+        <img src="C:/Users/Arsenal/Desktop/Сайт/foto/easeus/1.png" alt="Главная страница EaseUS" ">
+
+        <p>Интерфейс интуитивно понятен. В левой части отображаются диски, в центре — схема разделов, справа — действия.</p>
+
+        <h3 style="margin-top: 20px; color: #4a2a7a;">Основные операции:</h3>
+        <ul style="padding-left: 20px; line-height: 1.6;">
+            <li><strong>Resize/Move partition</strong> — изменение размера и перемещение разделов.</li>
+            <li><strong>Clone partition</strong> — клонирование раздела (требуется нераспределённое пространство).</li>
+            <li><strong>Merge partitions</strong> — объединение без потери данных.</li>
+            <li><strong>Convert to logical/primary</strong> — конвертация между типами разделов (для MBR).</li>
+            <li><strong>Change label</strong> — изменение метки раздела.</li>
+            <li><strong>Change drive letter</strong> — смена буквы диска.</li>
+            <li><strong>Set active</strong> — установка активного раздела (для загрузки).</li>
+            <li><strong>Hide partition</strong> — скрытие раздела от системы.</li>
+            <li><strong>Delete, Format, Wipe, Properties</strong> — стандартные операции.</li>
+        </ul>
+
+        <p>Изменения применяются после нажатия кнопки <strong>Apply</strong>.</p>
+
+
+        <h3 style="margin-top: 20px; color: #4a2a7a;">Дополнительные инструменты:</h3>
+        <ul style="padding-left: 20px; line-height: 1.6;">
+            <li><strong>Migrate OS to SSD/HDD</strong> — перенос Windows на другой диск.</li>
+            <li><strong>4K Alignment</strong> — выравнивание секторов для повышения производительности.</li>
+            <li><strong>Cleanup and Optimization</strong> — удаление мусора и дефрагментация.</li>
+            <li><strong>Wipe data</strong> — безопасное удаление данных.</li>
+            <li><strong>WinPE bootable disk</strong> — создание загрузочного носителя.</li>
+        </ul>
+
+        <p>Все действия также доступны через верхнее меню программы.</p>
+
+        <h3 style="margin-top: 20px; color: #4a2a7a;">Создание нового раздела:</h3>
+        <img src="C:/Users/Arsenal/Desktop/Сайт/foto/easeus/2.png" alt="Создание раздела - шаг 1">
+        <p>Перед созданием разделов проверьте тип диска — <strong>MBR</strong> или <strong>GPT</strong>. Если объём ≤ 2 Тб, рекомендуется преобразовать в MBR.</p>
+
+        <img src="C:/Users/Arsenal/Desktop/Сайт/foto/easeus/3.png" alt="Создание раздела - шаг 2">
+        <p>Щёлкните правой кнопкой мыши по неразмеченному пространству и выберите «Create partition».</p>
+
+        <img src="C:/Users/Arsenal/Desktop/Сайт/foto/easeus/4.png" alt="Создание раздела - шаг 3">
+        <p>Задайте размер, файловую систему (NTFS для дисков, FAT32 для флешек) и нажмите «ОК».</p>
+
+        <img src="C:/Users/Arsenal/Desktop/Сайт/foto/easeus/5.png" alt="Создание раздела - шаг 4">
+        <p>Для нескольких разделов — используйте ползунки. После завершения — нажмите «Apply» для подтверждения.</p>
+
+        <h3 style="margin-top: 20px; color: #4a2a7a;">Разбиение жёсткого диска на разделы:</h3>
+        <p>Допустим, вам требуется создать ещё один раздел на диске. Для этого нужно ужать имеющийся. Делайте правой кнопкой так:</p>
+        <img src="C:/Users/Arsenal/Desktop/Сайт/foto/easeus/10.png" alt="Создание раздела - шаг 5">
+        <p>И указывайте, сколько освободить места. Например, 100 гигабайт. Делается это сдвиганием круглых ползунков или прямым указанием в цифровых полях ввода ниже.</p>
+        <img src="C:/Users/Arsenal/Desktop/Сайт/foto/easeus/8.png" alt="Создание раздела - шаг 5">
+        <p>Затем жмите по неразмеченному пространству и далее как при обычном создании раздела.</p>
+
+        <img src="C:/Users/Arsenal/Desktop/Сайт/foto/easeus/9.png" alt="Создание раздела - шаг 5">
+        <p>Размер получившегося раздела будет меньше, чем нераспределённое место, так как часть уходит под нужды файловой системы.</p>
+
+    </body>
+</div>

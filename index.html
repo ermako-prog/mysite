@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Программы для обслуживания ПК</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e6f0ff 100%);
+            min-height: 100vh;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .dropdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            position: relative;
+            z-index: 100;
+            width: 100%;
+            padding: 0 20px;
+        }
+
+        .dropdown {
+            position: relative;
+            flex: 1;
+            max-width: 300px;
+            min-width: 200px;
+        }
+
+        .dropdown-btn {
+            background: #4a2a7a;
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+            border-radius: 12px 12px 0 0;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+            .dropdown-btn:hover {
+                background: #6e48aa;
+                transform: translateY(-2px);
+                box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+            }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background: white;
+            width: 100%;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dropdown-content a {
+            color: #555;
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            transition: all 0.2s ease;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+            .dropdown-content a:last-child {
+                border-bottom: none;
+            }
+
+            .dropdown-content a:hover {
+                background: linear-gradient(90deg, rgba(110, 72, 170, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
+                color: #4a2a7a;
+                padding-left: 25px;
+            }
+
+        .main-content {
+            padding: 30px 40px;
+            max-width: 1200px;
+            text-align: center;
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-start; /* Важно: переносим контент влево */
+            align-items: flex-start;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #4a2a7a;
+            position: relative;
+        }
+
+            h1::after {
+                content: "";
+                position: absolute;
+                bottom: -8px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 80px;
+                height: 4px;
+                background: linear-gradient(90deg, #6e48aa, #9d50bb);
+                border-radius: 2px;
+            }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #555;
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+
+        .disk-info {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin-left: -500px; /* сдвигаем влево */
+            max-width: 800px;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .hddr {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin-left: 500px; /* сдвигаем влево */
+            max-width: 800px;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .easeus {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin-left: -500px; /* сдвигаем влево */
+            max-width: 800px;
+            padding: 20px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+
+
+
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f0f2fb;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #4b0082;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .link-button {
+            background: linear-gradient(135deg, #4e2a84, #603b9b);
+            color: white;
+            text-decoration: none;
+            padding: 18px 24px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 16px 16px 4px 4px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+
+            .link-button:hover {
+                background: linear-gradient(135deg, #5a3392, #7049ae);
+                transform: scale(1.03);
+                box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+            }
+    </style>
+
+
+
+
+
+
+</head>
+<body>
+    <div class="dropdown-container">
+        <div class="dropdown">
+            <button class="dropdown-btn">Утилиты жестких дисков</button>
+            <div class="dropdown-content">
+                <a href="crystaldiskinfo.html">CrystalDiskInfo</a>
+                <a href="hddregenerator.html">HDD Regenerator</a>
+                <a href="easeus.html">EaseUS Partition Master</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropdown-btn">Сетевые экраны</button>
+            <div class="dropdown-content">
+                <a href="comodo.html">Comodo Firewall</a>
+                <a href="malwarebytes.html">Malwarebytes</a>
+                <a href="spybot.html">Spybot – Search & Destroy</a>
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <button class="dropdown-btn">Дополнительно</button>
+            <div class="dropdown-content">
+                <a href="Pres.html">Презентация</a>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="button-grid">
+        <a href="#CrystalDiskInfo" class="link-button">CrystalDiskInfo</a>
+        <a href="#comodo" class="link-button">Comodo</a>
+        <a href="#Hdd Regenerator" class="link-button">Hdd Regenerator</a>
+        <a href="#malwarebytes" class="link-button">Malwarebytes</a>
+        <a href="#easeus" class="link-button">EaseUS</a>
+        <a href="#spybot" class="link-button">Spybot</a>
+    </div>
+ 
+
+
+
+
+
+    <h1 style="color: #4b0082; text-align: center; font-size: 32px; margin-bottom: 10px;">
+        Утилиты для работы с жесткими дисками
+    </h1>
+    <p style="text-align: center; color: #555; font-size: 16px;">
+        Эти программы помогают управлять данными, восстанавливать поврежденные сектора, анализировать состояние накопителей и оптимизировать их работу. Выберите нужную утилиту из списка выше, чтобы узнать, как улучшить производительность вашего диска и обеспечить его надёжность.
+    </p>
+
+    <div class="main-content">
+        <div class="disk-info">
+            <div id="CrystalDiskInfo">
+                <img src="foto/Логотип_программы_CrystalDiskInfo.png" alt="Логотип CrystalDiskInfo" style="width: 120px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);">
+            </div>
+
+                <h2 style="color: #2c3e50;">CrystalDiskInfo — Обзор программы</h2>
+            
+
+            <h3 style="color: #2980b9; text-align: left;">Что это за программа</h3>
+            <p style="text-align: left;">CrystalDiskInfo — это бесплатная утилита для диагностики и мониторинга состояния жёстких дисков (HDD) и твердотельных накопителей (SSD). Она анализирует параметры S.M.A.R.T., показывает температуру, время работы, количество ошибок чтения/записи и другие важные характеристики диска.</p>
+
+            <h3 style="color: #2980b9; text-align: left;">Что делает программа</h3>
+            <ul style="text-align: left;">
+                <li>Показывает температуру и состояние диска.</li>
+                <li>Анализирует данные S.M.A.R.T. и выделяет критические параметры.</li>
+                <li>Предупреждает о возможных сбоях или деградации накопителя.</li>
+                <li>Отображает серийный номер, интерфейс подключения и поддерживаемые функции.</li>
+                <li>Работает в фоне с уведомлениями.</li>
+            </ul>
+
+            <h3 style="color: #2980b9; text-align: left;">Плюсы</h3>
+            <ul style="text-align: left;">
+                <li><strong>Бесплатность:</strong> полностью бесплатная программа без ограничений.</li>
+                <li><strong>Простота интерфейса:</strong> понятный интерфейс даже для начинающих.</li>
+                <li><strong>Мониторинг в реальном времени:</strong> уведомления при критических значениях.</li>
+                <li><strong>Широкая поддержка накопителей:</strong> SATA, NVMe, USB и др.</li>
+            </ul>
+
+            <h3 style="color: #2980b9; text-align: left;">Минусы</h3>
+            <ul style="text-align: left;">
+                <li><strong>Только диагностика:</strong> не исправляет ошибки диска.</li>
+                <li><strong>Нет работы с разделами:</strong> отсутствуют инструменты для разметки.</li>
+                <li><strong>Не восстанавливает повреждённые сектора:</strong> в отличие от HDD Regenerator.</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.dropdown').forEach(dropdown => {
+            let timeout;
+            const content = dropdown.querySelector('.dropdown-content');
+
+            dropdown.addEventListener('mouseenter', () => {
+                clearTimeout(timeout);
+                content.style.display = 'block';
+                setTimeout(() => {
+                    content.style.opacity = '1';
+                    content.style.transform = 'translateY(0)';
+                }, 10);
+            });
+
+            dropdown.addEventListener('mouseleave', () => {
+                content.style.opacity = '0';
+                content.style.transform = 'translateY(-10px)';
+                timeout = setTimeout(() => {
+                    content.style.display = 'none';
+                }, 400);
+            });
+        });
+    </script>
+
+    <div class="main-content">
+        <div class="hddr">
+            <div id="Hdd Regenerator">
+                <img src="foto/hdd_regenerator.webp" alt="Логотип HDD Regenerator" style="width: 120px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);">
+            </div>
+
+                <h2 style="color: #2c3e50;">HDD Regenerator — Обзор программы</h2>
+            
+
+                <h3 style="color: #2980b9; text-align: left;">Что это за программа</h3>
+                <p style="text-align: left;">HDD Regenerator — это специализированная утилита для восстановления поврежденных секторов на жестких дисках. Она работает на низком уровне, позволяя «оживлять» диск без потери данных, исправляя физические повреждения поверхности диска.</p>
+
+                <h3 style="color: #2980b9; text-align: left;">Что делает программа</h3>
+                <ul style="text-align: left;">
+                    <li>Находит и восстанавливает поврежденные сектора жесткого диска.</li>
+                    <li>Работает независимо от файловой системы и разметки диска.</li>
+                    <li>Позволяет восстановить данные, не перезаписывая их.</li>
+                    <li>Имеет возможность загрузки с USB или CD/DVD для восстановления системы.</li>
+                    <li>Совместима со многими типами жёстких дисков.</li>
+                </ul>
+
+                <h3 style="color: #2980b9; text-align: left;">Плюсы</h3>
+                <ul style="text-align: left;">
+                    <li><strong>Восстановление плохих секторов:</strong> реально восстанавливает сбойные участки поверхности диска.</li>
+                    <li><strong>Работает независимо от ОС:</strong> возможен запуск с загрузочного носителя.</li>
+                    <li><strong>Сохранность данных:</strong> восстановление без форматирования и потери файлов.</li>
+                    <li><strong>Простота использования:</strong> интуитивный интерфейс и подробные инструкции.</li>
+                </ul>
+
+                <h3 style="color: #2980b9; text-align: left;">Минусы</h3>
+                <ul style="text-align: left;">
+                    <li><strong>Платность:</strong> бесплатная версия имеет ограничения.</li>
+                    <li><strong>Не решает все проблемы:</strong> не поможет при серьёзных механических повреждениях.</li>
+                    <li><strong>Нет диагностики S.M.A.R.T.:</strong> нужна связка с другими программами для полной диагностики.</li>
+                </ul>
+            </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.dropdown').forEach(dropdown => {
+            let timeout;
+            const content = dropdown.querySelector('.dropdown-content');
+
+            dropdown.addEventListener('mouseenter', () => {
+                clearTimeout(timeout);
+                content.style.display = 'block';
+                setTimeout(() => {
+                    content.style.opacity = '1';
+                    content.style.transform = 'translateY(0)';
+                }, 10);
+            });
+
+            dropdown.addEventListener('mouseleave', () => {
+                content.style.opacity = '0';
+                content.style.transform = 'translateY(-10px)';
+                timeout = setTimeout(() => {
+                    content.style.display = 'none';
+                }, 400);
+            });
+        });
+    </script>
+    <div class="main-content">
+        <div class="easeus">
+            <div id="easeus">
+                <img src="foto/easeus_partition_master.png" alt="Логотип EaseUS Partition Master" style="width: 120px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);">
+                </div>
+
+                <h2 style="color: #2c3e50;">EaseUS Partition Master — Обзор программы</h2>
+
+                <h3 style="color: #2980b9; text-align: left;">Что это за программа</h3>
+                <p style="text-align: left;">EaseUS Partition Master — это мощный инструмент для управления разделами жесткого диска. Он позволяет создавать, изменять размер, перемещать, объединять и клонировать разделы без потери данных, а также восстанавливать удалённые или поврежденные разделы.</p>
+
+                <h3 style="color: #2980b9; text-align: left;">Что делает программа</h3>
+                <ul style="text-align: left;">
+                    <li>Создание, удаление, форматирование и изменение размера разделов.</li>
+                    <li>Перемещение и объединение разделов для оптимизации пространства.</li>
+                    <li>Клонирование дисков и разделов для миграции данных.</li>
+                    <li>Восстановление удалённых или потерянных разделов.</li>
+                    <li>Поддержка жёстких дисков, SSD и USB-накопителей.</li>
+                </ul>
+
+                <h3 style="color: #2980b9; text-align: left;">Плюсы</h3>
+                <ul style="text-align: left;">
+                    <li><strong>Интуитивный интерфейс:</strong> простой и понятный дизайн, удобный для новичков.</li>
+                    <li><strong>Функция восстановления:</strong> помогает восстановить потерянные разделы.</li>
+                    <li><strong>Клонирование дисков:</strong> облегчает миграцию данных на новый диск.</li>
+                    <li><strong>Широкий функционал:</strong> управление всеми аспектами разметки диска.</li>
+                </ul>
+
+                <h3 style="color: #2980b9; text-align: left;">Минусы</h3>
+                <ul style="text-align: left;">
+                    <li><strong>Ограничения бесплатной версии:</strong> некоторые функции доступны только в Pro-версии.</li>
+                    <li><strong>Скорость операций:</strong> на больших объёмах данных операции могут занимать время.</li>
+                    <li><strong>Реклама внутри программы:</strong> иногда всплывают предложения перейти на платную версию.</li>
+                </ul>
+            </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.dropdown').forEach(dropdown => {
+            let timeout;
+            const content = dropdown.querySelector('.dropdown-content');
+
+            dropdown.addEventListener('mouseenter', () => {
+                clearTimeout(timeout);
+                content.style.display = 'block';
+                setTimeout(() => {
+                    content.style.opacity = '1';
+                    content.style.transform = 'translateY(0)';
+                }, 10);
+            });
+
+            dropdown.addEventListener('mouseleave', () => {
+                content.style.opacity = '0';
+                content.style.transform = 'translateY(-10px)';
+                timeout = setTimeout(() => {
+                    content.style.display = 'none';
+                }, 400);
+            });
+        });
+    </script>
+
+
+
+
+    <h1 style="color: #4b0082; text-align: center; font-size: 32px; margin-bottom: 10px;">
+        Сетевые экраны и антишпионские программы
+    </h1>
+    <p style="text-align: center; color: #555; font-size: 16px;">
+        Эти инструменты обеспечивают надёжную защиту ваших данных от несанкционированного доступа, вредоносных атак и шпионского ПО. Выберите подходящую программу из списка выше, чтобы повысить безопасность вашей сети и предотвратить угрозы в режиме реального времени.
+    </p>
+
+    <div class="main-content">
+        <div class="hddr">
+            <div id="comodo">
+                <img src="foto/comodo_firewall.png" alt="Логотип Comodo Firewall" style="width: 120px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);">
+                </div>
+                <h2 style="color: #2c3e50;">Comodo Firewall — Обзор программы</h2>
+
+                <h3 style="color: #2980b9; text-align: left;">Что это за программа</h3>
+                <p style="text-align: left;">Comodo Firewall — это мощный персональный брандмауэр, предназначенный для защиты компьютера от внешних и внутренних угроз. Он контролирует сетевой трафик и предотвращает несанкционированный доступ к вашим данным.</p>
+
+                <h3 style="color: #2980b9; text-align: left;">Что делает программа</h3>
+                <ul style="text-align: left;">
+                    <li>Фильтрует входящий и исходящий сетевой трафик.</li>
+                    <li>Предотвращает несанкционированный доступ к системе.</li>
+                    <li>Обеспечивает защиту от вторжений и попыток взлома.</li>
+                    <li>Контролирует сетевую активность приложений в реальном времени.</li>
+                    <li>Встроенный режим песочницы для запуска подозрительных программ.</li>
+                </ul>
+
+                <h3 style="color: #2980b9; text-align: left;">Плюсы</h3>
+                <ul style="text-align: left;">
+                    <li><strong>Эффективная защита:</strong> блокирует как внешние, так и внутренние угрозы.</li>
+                    <li><strong>Песочница:</strong> безопасный запуск неизвестных приложений.</li>
+                    <li><strong>Гибкие настройки:</strong> возможность настройки правил для каждого приложения.</li>
+                    <li><strong>Бесплатность:</strong> базовая версия доступна бесплатно.</li>
+                </ul>
+
+                <h3 style="color: #2980b9; text-align: left;">Минусы</h3>
+                <ul style="text-align: left;">
+                    <li><strong>Навязчивые уведомления:</strong> при стандартных настройках может часто запрашивать подтверждения.</li>
+                    <li><strong>Сложность для новичков:</strong> большое количество настроек может запутать неопытных пользователей.</li>
+                    <li><strong>Иногда влияет на скорость сети:</strong> фильтрация трафика может немного замедлять подключение.</li>
+                </ul>
+            </div>
+    </div>
+
+
+
+
+
+    <div class="main-content">
+        <div class="disk-info">
+            <div id="malwarebytes">
+                <img src="foto/malwarebytes.png" alt="Логотип Malwarebytes" style="width: 120px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);">
+                </div>
+                <h2 style="color: #2c3e50;">Malwarebytes — Обзор программы</h2>
+
+                <h3 style="color: #2980b9; text-align: left;">Что это за программа</h3>
+                <p style="text-align: left;">Malwarebytes — это популярная антивирусная и антишпионская программа, специализирующаяся на обнаружении и удалении вредоносного программного обеспечения, включая вирусы, шпионские программы, трояны и другие угрозы безопасности.</p>
+
+                <h3 style="color: #2980b9; text-align: left;">Что делает программа</h3>
+                <ul style="text-align: left;">
+                    <li>Сканирует систему на наличие вредоносных программ и угроз.</li>
+                    <li>Удаляет вирусы, трояны, руткиты и шпионские программы.</li>
+                    <li>Защищает в режиме реального времени от интернет-угроз.</li>
+                    <li>Имеет расширенную защиту от программ-вымогателей.</li>
+                    <li>Обновляет базы данных ежедневно для актуальной защиты.</li>
+                </ul>
+
+                <h3 style="color: #2980b9; text-align: left;">Плюсы</h3>
+                <ul style="text-align: left;">
+                    <li><strong>Высокая эффективность:</strong> обнаруживает даже скрытые угрозы.</li>
+                    <li><strong>Интуитивный интерфейс:</strong> удобен для пользователей любого уровня.</li>
+                    <li><strong>Быстрые сканирования:</strong> ускоренный режим проверки системы.</li>
+                    <li><strong>Хорошая совместимость:</strong> работает в паре с другими антивирусами.</li>
+                </ul>
+
+                <h3 style="color: #2980b9; text-align: left;">Минусы</h3>
+                <ul style="text-align: left;">
+                    <li><strong>Платная версия для полной защиты:</strong> бесплатная версия ограничена функциями сканирования.</li>
+                    <li><strong>Иногда высокая нагрузка:</strong> во время полного сканирования возможна нагрузка на систему.</li>
+                    <li><strong>Нет встроенного файрвола:</strong> требуется дополнительная защита сети.</li>
+                </ul>
+            </div>
+    </div>
+
+
+
+
+
+    <div class="main-content">
+        <div class="hddr">
+            <div id="spybot">
+                <img src="foto/Spybot–Search&Destroy.png" alt="Логотип Spybot – Search & Destroy" style="width: 120px; margin-bottom: 20px; border-radius: 12px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);">
+                </div>
+                <h2 style="color: #2c3e50;">Spybot – Search & Destroy — Обзор программы</h2>
+
+                <h3 style="color: #2980b9; text-align: left;">Что это за программа</h3>
+                <p style="text-align: left;">Spybot – Search & Destroy — это утилита для обнаружения и удаления шпионского и рекламного программного обеспечения, а также защиты системы от слежки и угроз конфиденциальности.</p>
+
+                <h3 style="color: #2980b9; text-align: left;">Что делает программа</h3>
+                <ul style="text-align: left;">
+                    <li>Сканирует систему на наличие шпионского и рекламного ПО.</li>
+                    <li>Удаляет трекеры, куки и угрозы конфиденциальности.</li>
+                    <li>Предотвращает установку вредоносного ПО в режиме реального времени.</li>
+                    <li>Обеспечивает иммунизацию браузеров для защиты онлайн-активности.</li>
+                    <li>Включает дополнительные инструменты для опытных пользователей.</li>
+                </ul>
+
+                <h3 style="color: #2980b9; text-align: left;">Плюсы</h3>
+                <ul style="text-align: left;">
+                    <li><strong>Глубокий анализ:</strong> находит скрытые угрозы и шпионское ПО.</li>
+                    <li><strong>Иммунизация системы:</strong> защита браузеров и системы от заражения.</li>
+                    <li><strong>Дополнительные инструменты:</strong> безопасное удаление файлов, управление автозагрузкой и другие.</li>
+                    <li><strong>Не конфликтует с другими антивирусами:</strong> можно использовать в связке с основным антивирусом.</li>
+                </ul>
+
+                <h3 style="color: #2980b9; text-align: left;">Минусы</h3>
+                <ul style="text-align: left;">
+                    <li><strong>Устаревший интерфейс:</strong> дизайн программы выглядит немного устаревшим.</li>
+                    <li><strong>Требуется настройка:</strong> для полной защиты нужна настройка вручную.</li>
+                    <li><strong>Некоторые функции платные:</strong> бесплатная версия ограничена.</li>
+                </ul>
+            </div>
+    </div>
+
+</body>
+
+</html>
